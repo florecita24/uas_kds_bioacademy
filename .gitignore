@@ -1,0 +1,11 @@
+# Python & utility files
+*.py
+*.txt
+materi_txt/
+parsed_slides.json
+
+# System & IDE directories
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

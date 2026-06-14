@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IF3211 KDS BioAcademy - Portal Belajar Mandiri</title>
+  
+  <!-- Modern Typography (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- App Shell Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo-icon">🧬</div>
+          <div class="logo-text">
+            <h1>BioAcademy</h1>
+            <span>IF3211 KDS ITB</span>
+          </div>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="materi" id="nav-materi">
+          <span class="nav-icon">📖</span> Materi Belajar
+        </button>
+        <button class="nav-item" data-view="flashcards" id="nav-flashcards">
+          <span class="nav-icon">🎴</span> Kartu Hafalan
+        </button>
+        <button class="nav-item" data-view="quiz" id="nav-quiz">
+          <span class="nav-icon">✍️</span> Uji Pemahaman
+        </button>
+        <button class="nav-item" data-view="simulasi" id="nav-simulasi">
+          <span class="nav-icon">🧪</span> Simulasi KDS
+        </button>
+        <button class="nav-item" data-view="glossary" id="nav-glossary">
+          <span class="nav-icon">🔍</span> Kamus Istilah
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar">🎓</div>
+          <div>
+            <div class="user-name">Mahasiswa KDS</div>
+            <div class="user-status">Persiapan UAS</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Action/Header Bar -->
+      <header class="top-bar">
+        <div class="menu-toggle" id="menu-toggle-btn">☰</div>
+        <div class="page-title">
+          <h2 id="current-view-title">Dashboard</h2>
+        </div>
+        <div class="top-bar-actions">
+          <div class="stats-badge">
+            <span class="badge-icon">🔥</span>
+            <span class="badge-label">UAS KDS</span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Content View Container -->
+      <div class="content-container">
+        
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <section id="view-dashboard" class="content-view active">
+          <div class="welcome-banner">
+            <div class="welcome-text">
+              <h3>Selamat Belajar, Rekan KDS! 👋</h3>
+              <p>Portal interaktif ini dirancang khusus untuk mempermudah pemahaman 6 materi Biologi penting dalam mata kuliah <b>IF3211 Komputasi Domain Spesifik (KDS)</b>. Yuk, kuasai materinya dan siapkan UAS-mu!</p>
+            </div>
+            <div class="welcome-illustration">🧬</div>
+          </div>
+          
+          <!-- Quick Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card card-glow-cyan">
+              <div class="stat-icon-wrap">🎴</div>
+              <div class="stat-info">
+                <h4>Mastery Flashcard</h4>
+                <div class="stat-val"><span id="stats-mastered-cards">0</span> / 48</div>
+                <p>Kartu dihafal secara penuh</p>
+              </div>
+            </div>
+            <div class="stat-card card-glow-purple">
+              <div class="stat-icon-wrap">✍️</div>
+              <div class="stat-info">
+                <h4>Kuis Diselesaikan</h4>
+                <div class="stat-val"><span id="stats-quizzes-done">0</span> / 6</div>
+                <p>Topik kuis yang telah dijawab</p>
+              </div>
+            </div>
+            <div class="stat-card card-glow-emerald">
+              <div class="stat-icon-wrap">🎯</div>
+              <div class="stat-info">
+                <h4>Skor Rata-rata</h4>
+                <div class="stat-val"><span id="stats-avg-score">0</span>%</div>
+                <p>Akurasi pemahaman kuis</p>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="section-heading">6 Topik Utama UAS KDS</h3>
+          <!-- Topics Cards Grid -->
+          <div class="topics-grid" id="dashboard-topics-grid">
+            <!-- Dynamically populated in JS -->
+          </div>
+        </section>
+        
+        <!-- ================= MATERI VIEW ================= -->
+        <section id="view-materi" class="content-view">
+          <div class="materi-layout">
+            <!-- Chapter Selector Sidebar -->
+            <div class="materi-sidebar">
+              <h4>Daftar Materi</h4>
+              <div class="chapter-list" id="materi-chapter-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+            
+            <!-- Active Summary Viewer -->
+            <div class="materi-viewer">
+              <div id="materi-empty-state" class="empty-state">
+                <div class="empty-icon">📖</div>
+                <h3>Pilih Materi Belajar</h3>
+                <p>Silakan pilih salah satu dari 6 materi di sebelah kiri untuk menampilkan rangkuman lengkap yang bersumber langsung dari slide kuliah.</p>
+              </div>
+              
+              <div id="materi-display" class="materi-content" style="display: none;">
+                <div class="materi-header-panel">
+                  <div class="materi-badge" id="materi-chapter-badge">Chapter 7</div>
+                  <h2 id="materi-title">Judul Bab</h2>
+                  <span class="original-title" id="materi-original-title">Original Title</span>
+                </div>
+                
+                <div class="materi-accordion-container" id="materi-accordion-area">
+                  <!-- Accordions dynamically populated -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ================= FLASHCARDS VIEW ================= -->
+        <section id="view-flashcards" class="content-view">
+          <div class="flashcard-layout">
+            <!-- Chapter selector and info -->
+            <div class="flashcard-sidebar">
+              <h4>Pilih Deck Hafalan</h4>
+              <div class="chapter-list" id="flashcard-chapter-list">
+                <!-- Dynamically populated -->
+              </div>
+              <div class="card-instruction-box">
+                <h5>Cara Belajar:</h5>
+                <ul>
+                  <li>Pilih salah satu materi / deck.</li>
+                  <li>Klik pada kartu untuk membalik (flip) antara istilah dan definisi.</li>
+                  <li>Tandai <b>Belajar Lagi ❌</b> atau <b>Kuasai MD ✔️</b> untuk merekam progresmu.</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Cards player area -->
+            <div class="flashcard-player">
+              <div id="flashcard-empty-state" class="empty-state">
+                <div class="empty-icon">🎴</div>
+                <h3>Pilih Deck Flashcard</h3>
+                <p>Setiap bab memiliki 8 kartu hafalan penting untuk mengingat istilah, definisi, dan konsep krusial.</p>
+              </div>
+              
+              <div id="flashcard-display" style="display: none;">
+                <div class="deck-progress-bar">
+                  <div class="progress-info">
+                    <span id="deck-name-title">Respirasi Seluler</span>
+                    <span id="deck-progress-text">Kartu 1 dari 8</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="deck-progress-fill" style="width: 12.5%;"></div>
+                  </div>
+                </div>
+                
+                <!-- The Flip Card Wrap -->
+                <div class="flashcard-container" id="flashcard-container">
+                  <div class="flashcard" id="flashcard-card">
+                    <div class="card-face card-front">
+                      <div class="card-tag">Istilah / Konsep</div>
+                      <div class="card-text" id="card-front-text">Glycolysis</div>
+                      <div class="card-hint">Klik untuk melihat definisi</div>
+                    </div>
+                    <div class="card-face card-back">
+                      <div class="card-tag">Definisi / Penjelasan</div>
+                      <div class="card-text" id="card-back-text">Proses pemecahan glukosa menjadi asam piruvat di sitoplasma...</div>
+                      <div class="card-hint">Klik untuk kembali</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Action Controls -->
+                <div class="flashcard-controls">
+                  <button class="btn btn-red" id="btn-card-again">
+                    ❌ Belajar Lagi
+                  </button>
+                  <button class="btn btn-cyan" id="btn-card-mastered">
+                    ✔️ Kuasai (Mastered)
+                  </button>
+                </div>
+                
+                <div class="deck-mastered-counter">
+                  <span>Status Deck ini: <b><span id="deck-mastered-count">0</span> / 8</b> Kartu dikuasai</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ================= QUIZ VIEW ================= -->
+        <section id="view-quiz" class="content-view">
+          <div class="quiz-layout">
+            <!-- Sidebar Selection -->
+            <div class="quiz-sidebar">
+              <h4>Daftar Uji Materi</h4>
+              <div class="chapter-list" id="quiz-chapter-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+            
+            <!-- Quiz Arena -->
+            <div class="quiz-arena">
+              <div id="quiz-empty-state" class="empty-state">
+                <div class="empty-icon">✍️</div>
+                <h3>Mulai Uji Pemahaman</h3>
+                <p>Setiap kuis memuat 6 soal pilihan ganda penting. Kerjakan kuis untuk melatih memori ujian dan melihat evaluasi instan!</p>
+              </div>
+              
+              <!-- Quiz Play Board -->
+              <div id="quiz-board" style="display: none;">
+                <div class="quiz-board-header">
+                  <span id="quiz-current-topic">Kuis: Respirasi Seluler</span>
+                  <span id="quiz-question-counter">Soal 1 dari 6</span>
+                </div>
+                
+                <div class="progress-track" style="margin-bottom: 2rem;">
+                  <div class="progress-fill fill-glow" id="quiz-progress-fill" style="width: 16.6%;"></div>
+                </div>
+                
+                <div class="question-container">
+                  <h3 id="quiz-question-text">Bagaimanakah persamaan umum dari respirasi seluler?</h3>
+                </div>
+                
+                <div class="options-container" id="quiz-options-area">
+                  <!-- Options dynamically added -->
+                </div>
+                
+                <!-- Explanation panel -->
+                <div class="explanation-panel" id="quiz-explanation-panel" style="display: none;">
+                  <div class="explanation-status" id="quiz-explanation-status">Salah / Benar</div>
+                  <p id="quiz-explanation-text">Penjelasan lengkap mengenai jawaban soal...</p>
+                  <button class="btn btn-primary" id="btn-next-question">Soal Selanjutnya ➔</button>
+                </div>
+              </div>
+              
+              <!-- Quiz Scoreboard -->
+              <div id="quiz-scoreboard" class="scoreboard-view" style="display: none;">
+                <div class="trophy-icon">🏆</div>
+                <h2>Kuis Selesai!</h2>
+                <p>Anda telah menyelesaikan kuis untuk materi <span id="quiz-results-topic" style="font-weight: 600; color: var(--accent-light);">Respirasi Seluler</span></p>
+                
+                <div class="score-circle">
+                  <span id="quiz-score-val">80</span>
+                  <p>Skor Akhir</p>
+                </div>
+                
+                <div class="score-breakdown">
+                  <div class="breakdown-item">
+                    <span>Benar</span>
+                    <span class="val-green" id="quiz-correct-count">5</span>
+                  </div>
+                  <div class="breakdown-item">
+                    <span>Salah</span>
+                    <span class="val-red" id="quiz-incorrect-count">1</span>
+                  </div>
+                  <div class="breakdown-item">
+                    <span>Akurasi</span>
+                    <span id="quiz-accuracy-val">83.3%</span>
+                  </div>
+                </div>
+                
+                <div id="quiz-badge-wrap" class="badge-award">
+                  <span class="badge-medal">🎖️</span>
+                  <span id="quiz-badge-title">Master Respirasi</span>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: center; width: 100%; max-width: 400px; margin-top: 2rem;">
+                  <button class="btn btn-outline" id="btn-quiz-retry">Coba Lagi</button>
+                  <button class="btn btn-primary" id="btn-quiz-back-materi">Baca Rangkuman</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ================= SIMULASI VIEW ================= -->
+        <section id="view-simulasi" class="content-view">
+          <div class="simulasi-tabs">
+            <button class="sim-tab active" data-sim="atp" id="tab-sim-atp">🔋 ATP Accounting Calculator</button>
+            <button class="sim-tab" data-sim="trophic" id="tab-sim-trophic">🔺 Trophic Pyramid Simulator</button>
+          </div>
+          
+          <div class="simulasi-container">
+            <!-- SIMULASI 1: ATP ACCOUNTING CALCULATOR -->
+            <div id="sim-atp-view" class="sim-view active">
+              <div class="sim-description">
+                <h4>🔋 Kalkulator Akuntansi ATP (Respirasi Seluler)</h4>
+                <p>Masukkan jumlah molekul glukosa dan amati pemecahan hasil ATP, NADH, serta FADH₂ di setiap tahap respirasi seluler sesuai dengan slide kuliah!</p>
+              </div>
+              
+              <div class="sim-grid">
+                <!-- Inputs and Configs -->
+                <div class="sim-card sim-control-panel">
+                  <h5>Input Simulasi</h5>
+                  
+                  <div class="input-group">
+                    <label for="input-glucose">Jumlah Glukosa (C₆H₁₂O₆):</label>
+                    <input type="number" id="input-glucose" min="1" max="1000" value="1">
+                  </div>
+                  
+                  <div class="input-group">
+                    <label for="input-pathway">Tipe Respirasi:</label>
+                    <select id="input-pathway">
+                      <option value="aerobic">Aerob (Aerobic Respiration)</option>
+                      <option value="fermentation-lactic">Fermentasi Asam Laktat (Lactic Acid)</option>
+                      <option value="fermentation-alcohol">Fermentasi Alkohol (Alcohol)</option>
+                    </select>
+                  </div>
+                  
+                  <div class="input-group">
+                    <label for="input-etc-efficiency">Efisiensi Transpor Elektron:</label>
+                    <select id="input-etc-efficiency">
+                      <option value="max">Maksimum (32 ATP / Glukosa)</option>
+                      <option value="min">Minimum (30 ATP / Glukosa)</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <!-- Visual Display Results -->
+                <div class="sim-card sim-result-panel">
+                  <h5>Visualisasi Akuntansi Energi</h5>
+                  
+                  <div class="sim-flow-chart">
+                    <!-- Stage 1 -->
+                    <div class="flow-stage">
+                      <div class="stage-name">Glikolisis (Sitosol)</div>
+                      <div class="stage-yields">
+                        <span class="yield-badge badge-atp">+<span id="atp-glycolysis">2</span> ATP</span>
+                        <span class="yield-badge badge-nadh">+<span id="nadh-glycolysis">2</span> NADH</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Stage 2 -->
+                    <div class="flow-stage" id="stage-pyruvate-box">
+                      <div class="stage-name">Oksidasi Piruvat & Siklus Krebs (Matriks)</div>
+                      <div class="stage-yields">
+                        <span class="yield-badge badge-atp">+<span id="atp-krebs">2</span> ATP</span>
+                        <span class="yield-badge badge-nadh">+<span id="nadh-krebs">8</span> NADH</span>
+                        <span class="yield-badge badge-fadh2">+<span id="fadh-krebs">2</span> FADH₂</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Stage 3 -->
+                    <div class="flow-stage" id="stage-op-box">
+                      <div class="stage-name">Fosforilasi Oksidatif (Krista)</div>
+                      <div class="stage-yields">
+                        <span class="yield-badge badge-atp" style="background: var(--theme-purple);">
+                          +<span id="atp-op">28</span> ATP (via Kemiosmosis)
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Final Summary Panel -->
+                  <div class="final-yield-display">
+                    <div class="total-yield-title">Total Energi Bersih Dihasilkan:</div>
+                    <div class="total-yield-value"><span id="atp-final-total">32</span> ATP</div>
+                    <div class="total-heat-lost">Energi terbuang sebagai panas: <b><span id="heat-lost-percent">66</span>%</b> (Efisiensi ~34%)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- SIMULASI 2: TROPHIC PYRAMID SIMULATOR -->
+            <div id="sim-trophic-view" class="sim-view">
+              <div class="sim-description">
+                <h4>🔺 Simulator Piramida Energi Trofik (Efisiensi 10%)</h4>
+                <p>Ketikkan energi yang diterima oleh produsen primer (dari sinar matahari) dan saksikan visualisasi aliran energi yang ditransmisikan naik tingkat, mendemonstrasikan <b>hukum kelipatan 10% efisiensi trofik</b>.</p>
+              </div>
+              
+              <div class="sim-grid">
+                <!-- Controls -->
+                <div class="sim-card sim-control-panel">
+                  <h5>Konfigurasi Energi</h5>
+                  
+                  <div class="input-group">
+                    <label for="input-energy-joules">Energi Awal Produsen (Joule):</label>
+                    <input type="number" id="input-energy-joules" min="100" max="10000000" value="10000">
+                  </div>
+                  
+                  <div class="input-group">
+                    <label for="input-trophic-eff">Efisiensi Trofik (%):</label>
+                    <input type="range" id="input-trophic-eff" min="5" max="25" value="10" step="1">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 0.2rem;">
+                      <span>5% (Rendah)</span>
+                      <span><b><span id="trophic-eff-lbl">10</span>%</b></span>
+                      <span>25% (Tinggi)</span>
+                    </div>
+                  </div>
+                  
+                  <div class="info-alert">
+                    💡 Rata-rata transfer energi antar tingkat trofik di alam adalah 10%. Sisa 90% energi hilang karena respirasi, bahan tak termakan, dan sisa feses.
+                  </div>
+                </div>
+                
+                <!-- Pyramid Display -->
+                <div class="sim-card sim-result-panel" style="display: flex; flex-direction: column; align-items: center;">
+                  <h5>Piramida Energi Hasil Perhitungan</h5>
+                  
+                  <!-- The visual pyramid blocks -->
+                  <div class="pyramid-container">
+                    <!-- T4: Tertiary Consumer -->
+                    <div class="pyramid-level level-t4" style="width: 25%;">
+                      <span class="level-title">Konsumen Tersier (Karnivora Atas)</span>
+                      <span class="level-value"><span id="pyramid-val-t4">10</span> J</span>
+                    </div>
+                    <!-- T3: Secondary Consumer -->
+                    <div class="pyramid-level level-t3" style="width: 50%;">
+                      <span class="level-title">Konsumen Sekunder (Karnivora)</span>
+                      <span class="level-value"><span id="pyramid-val-t3">100</span> J</span>
+                    </div>
+                    <!-- T2: Primary Consumer -->
+                    <div class="pyramid-level level-t2" style="width: 75%;">
+                      <span class="level-title">Konsumen Primer (Herbivora)</span>
+                      <span class="level-value"><span id="pyramid-val-t2">1000</span> J</span>
+                    </div>
+                    <!-- T1: Primary Producer -->
+                    <div class="pyramid-level level-t1" style="width: 100%;">
+                      <span class="level-title">Produsen Primer (Tumbuhan)</span>
+                      <span class="level-value"><span id="pyramid-val-t1">10000</span> J</span>
+                    </div>
+                  </div>
+                  
+                  <div class="energy-loss-box">
+                    <span>Total energi terbuang (dekomposer & panas): <b><span id="pyramid-loss-val">9990</span> Joule</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ================= GLOSSARY VIEW ================= -->
+        <section id="view-glossary" class="content-view">
+          <div class="glossary-header">
+            <div class="search-box-container">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="glossary-search-input" placeholder="Cari istilah biologi... (contoh: ATP, GPP, MRSA, Klad)">
+            </div>
+            
+            <div class="glossary-filters">
+              <button class="filter-btn active" data-filter="all">Semua Istilah</button>
+              <button class="filter-btn" data-filter="respiration">Respirasi</button>
+              <button class="filter-btn" data-filter="cellcycle">Siklus Sel</button>
+              <button class="filter-btn" data-filter="evolution">Evolusi</button>
+              <button class="filter-btn" data-filter="phylogeny">Filogeni</button>
+              <button class="filter-btn" data-filter="communities">Komunitas</button>
+              <button class="filter-btn" data-filter="ecosystems">Ekosistem</button>
+            </div>
+          </div>
+          
+          <div class="glossary-results-box" id="glossary-results-container">
+            <!-- Glossary cards are populated here -->
+          </div>
+        </section>
+        
+      </div>
+    </main>
+  </div>
+  
+  <!-- JavaScript Files -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
